@@ -4,8 +4,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { Upload } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const PersonalInfo = () => {
+  const navigate = useNavigate();
+
+  const handleContinue = () => {
+    navigate("/profile/address");
+  };
+
   return (
     <DashboardLayout>
       <div className="max-w-5xl">
@@ -18,7 +25,7 @@ const PersonalInfo = () => {
         </div>
 
         <Card className="p-8">
-          <form className="space-y-6">
+          <form className="space-y-6" onSubmit={(e) => { e.preventDefault(); handleContinue(); }}>
             <div className="grid md:grid-cols-3 gap-6">
               <div className="space-y-2">
                 <Label htmlFor="fullName">Full Name</Label>
@@ -104,30 +111,20 @@ const PersonalInfo = () => {
                 Upload Passport Photo
               </h3>
               <div className="flex flex-col items-center justify-center border-2 border-dashed rounded-lg p-8 max-w-sm bg-muted/30">
-                <div className="w-32 h-40 bg-muted rounded-lg flex items-center justify-center mb-4">
-                  <span className="text-sm text-muted-foreground">No Photo</span>
-                </div>
-                <Button variant="outline" size="sm">
-                  <Upload className="w-4 h-4 mr-2" />
-                  Choose File
+                <Upload className="w-12 h-12 text-muted-foreground mb-3" />
+                <p className="text-sm text-muted-foreground text-center mb-4">
+                  Click to upload or drag and drop
+                  <br />
+                  <span className="text-xs">PNG, JPG up to 2MB</span>
+                </p>
+                <Button type="button" variant="outline" size="sm">
+                  Browse Files
                 </Button>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-4 pt-6">
-              <Button 
-                type="button" 
-                variant="outline" 
-                size="lg"
-                onClick={() => window.location.href = '/dashboard'}
-              >
-                Cancel
-              </Button>
-              <Button 
-                type="submit" 
-                size="lg"
-                onClick={() => window.location.href = '/profile/address'}
-              >
+            <div className="flex justify-end gap-4 pt-6 border-t">
+              <Button type="submit" size="lg">
                 Save & Continue
               </Button>
             </div>

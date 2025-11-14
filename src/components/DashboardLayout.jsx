@@ -1,11 +1,7 @@
 import { Sidebar } from "./Sidebar";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
-interface DashboardLayoutProps {
-  children: React.ReactNode;
-}
-
-export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
+export const DashboardLayout = ({ children }) => {
   return (
     <div className="flex h-screen bg-background">
       <Sidebar />

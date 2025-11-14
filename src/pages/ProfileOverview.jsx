@@ -13,7 +13,6 @@ const ProfileOverview = () => {
   };
 
   const handleDownloadPDF = () => {
-    // Implementation for PDF download
     alert("PDF download functionality will be implemented");
   };
 
@@ -102,12 +101,11 @@ const ProfileOverview = () => {
               <div className="grid md:grid-cols-2 gap-4 text-sm">
                 <div>
                   <span className="font-medium text-muted-foreground">Permanent Address:</span>
-                  <p className="mt-1">123 Royal Street, Blue Area</p>
-                  <p className="mt-1">Lahore, Punjab 54000</p>
+                  <p className="mt-1">123 Royal Street, Blue Area, Lahore, Punjab, 54000</p>
                 </div>
                 <div>
                   <span className="font-medium text-muted-foreground">Current Address:</span>
-                  <p className="mt-1">Same as permanent address</p>
+                  <p className="mt-1">123 Royal Street, Blue Area, Lahore, Punjab, 54000</p>
                 </div>
               </div>
             </div>
@@ -115,31 +113,19 @@ const ProfileOverview = () => {
             <Separator />
 
             <div>
-              <h2 className="text-xl font-semibold mb-4">Educational Background</h2>
+              <h2 className="text-xl font-semibold mb-4">Education</h2>
               <div className="space-y-4 text-sm">
-                <div className="p-4 bg-muted/30 rounded-lg">
-                  <h3 className="font-semibold mb-2">Bachelor's Degree</h3>
-                  <div className="grid md:grid-cols-2 gap-2">
-                    <p><span className="text-muted-foreground">Institution:</span> UET Lahore</p>
-                    <p><span className="text-muted-foreground">Year:</span> 2022</p>
-                    <p><span className="text-muted-foreground">CGPA:</span> 3.8/4.0</p>
-                  </div>
+                <div>
+                  <span className="font-medium text-muted-foreground">Bachelor's Degree:</span>
+                  <p className="mt-1">Computer Science - Punjab University (2022)</p>
                 </div>
-                <div className="p-4 bg-muted/30 rounded-lg">
-                  <h3 className="font-semibold mb-2">Intermediate (12th Grade)</h3>
-                  <div className="grid md:grid-cols-2 gap-2">
-                    <p><span className="text-muted-foreground">Board:</span> BISE Lahore</p>
-                    <p><span className="text-muted-foreground">Year:</span> 2018</p>
-                    <p><span className="text-muted-foreground">Marks:</span> 80%</p>
-                  </div>
+                <div>
+                  <span className="font-medium text-muted-foreground">Intermediate:</span>
+                  <p className="mt-1">Pre-Engineering - Govt. College (2018)</p>
                 </div>
-                <div className="p-4 bg-muted/30 rounded-lg">
-                  <h3 className="font-semibold mb-2">Matric (10th Grade)</h3>
-                  <div className="grid md:grid-cols-2 gap-2">
-                    <p><span className="text-muted-foreground">Board:</span> BISE Lahore</p>
-                    <p><span className="text-muted-foreground">Year:</span> 2016</p>
-                    <p><span className="text-muted-foreground">Marks:</span> 85%</p>
-                  </div>
+                <div>
+                  <span className="font-medium text-muted-foreground">Matric:</span>
+                  <p className="mt-1">Science - Govt. High School (2016)</p>
                 </div>
               </div>
             </div>
@@ -148,20 +134,14 @@ const ProfileOverview = () => {
 
             <div>
               <h2 className="text-xl font-semibold mb-4">Certifications</h2>
-              <div className="space-y-4 text-sm">
-                <div className="p-4 bg-muted/30 rounded-lg">
-                  <h3 className="font-semibold mb-2">Project Management Professional (PMP)</h3>
-                  <div className="grid md:grid-cols-2 gap-2">
-                    <p><span className="text-muted-foreground">Institution:</span> Project Management Institute (PMI)</p>
-                    <p><span className="text-muted-foreground">Year:</span> 2023</p>
-                  </div>
+              <div className="space-y-3 text-sm">
+                <div>
+                  <p className="font-medium">Project Management Professional (PMP)</p>
+                  <p className="text-muted-foreground">Project Management Institute (PMI) - 2023</p>
                 </div>
-                <div className="p-4 bg-muted/30 rounded-lg">
-                  <h3 className="font-semibold mb-2">Certified Public Accountant (CPA)</h3>
-                  <div className="grid md:grid-cols-2 gap-2">
-                    <p><span className="text-muted-foreground">Institution:</span> Sukkur IBA University</p>
-                    <p><span className="text-muted-foreground">Year:</span> 2022</p>
-                  </div>
+                <div>
+                  <p className="font-medium">Certified Public Accountant (CPA)</p>
+                  <p className="text-muted-foreground">Sukkur IBA University - 2022</p>
                 </div>
               </div>
             </div>
@@ -169,28 +149,17 @@ const ProfileOverview = () => {
             <Separator />
 
             <div>
-              <h2 className="text-xl font-semibold mb-4">Professional Experience</h2>
+              <h2 className="text-xl font-semibold mb-4">Work Experience</h2>
               <div className="space-y-4 text-sm">
-                <div className="p-4 bg-muted/30 rounded-lg">
-                  <h3 className="font-semibold mb-2">Senior Frontend Developer</h3>
-                  <p className="text-muted-foreground mb-2">Innovate Solutions Pvt. Ltd. • Full-time</p>
-                  <p className="text-muted-foreground mb-2">2020-01-15 to 2023-08-31</p>
-                  <p className="mt-2">Developed scalable and responsive applications using React and TypeScript.</p>
+                <div>
+                  <p className="font-medium">Senior Frontend Developer</p>
+                  <p className="text-muted-foreground">Innovate Solutions Pvt. Ltd. (2020-01-15 to 2023-08-31)</p>
+                  <p className="mt-2 text-muted-foreground">
+                    Led a team of 5 developers in building scalable web applications. Improved application performance by 40%.
+                  </p>
                 </div>
               </div>
-              <p className="mt-4 text-sm">
-                <span className="font-medium text-muted-foreground">Total Experience:</span> 5 years, 4 months
-              </p>
             </div>
-          </div>
-
-          <div className="flex items-center justify-end gap-4 pt-8 mt-8 border-t">
-            <Button variant="outline" size="lg" onClick={() => navigate("/dashboard")}>
-              Go to Dashboard
-            </Button>
-            <Button size="lg" onClick={() => navigate("/applications")}>
-              View Applications
-            </Button>
           </div>
         </Card>
       </div>

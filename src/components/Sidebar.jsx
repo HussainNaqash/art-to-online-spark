@@ -1,6 +1,5 @@
 import { Home, UserPlus, FileText, Upload, LogOut } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
-import { cn } from "@/lib/utils";
 import { useNavigate } from "react-router-dom";
 
 const navItems = [

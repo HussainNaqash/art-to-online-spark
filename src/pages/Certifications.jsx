@@ -4,7 +4,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
-import { Upload } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
@@ -107,51 +106,50 @@ const Certifications = () => {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor={`certDescription${cert}`}>Description</Label>
+                    <Label htmlFor={`certDescription${cert}`}>
+                      Description (Optional)
+                    </Label>
                     <Textarea
                       id={`certDescription${cert}`}
-                      placeholder="Brief description of the certification..."
+                      placeholder="Brief description of the certification"
                       rows={3}
                       defaultValue={
-                        index === 0 ? "Comprehensive certification covering project management principles, methodologies, and best practices. Focused on predictive, agile, and hybrid approaches." :
-                        index === 1 ? "Professional accounting qualification covering auditing, financial accounting, regulation, and business environment concepts." : ""
+                        index === 0 ? "Comprehensive certification in project management methodologies and best practices." :
+                        index === 1 ? "Professional accounting certification focusing on financial reporting and auditing." : ""
                       }
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor={`certFile${cert}`}>Upload Certificate Document</Label>
-                    <div className="border-2 border-dashed rounded-lg p-6 text-center bg-muted/30">
-                      <Upload className="w-8 h-8 mx-auto mb-2 text-muted-foreground" />
-                      <p className="text-sm text-muted-foreground mb-2">
-                        Drag & drop file here or click to upload
-                      </p>
-                      <p className="text-xs text-muted-foreground mb-3">
-                        Max. 5MB, PDF/JPG/PNG
-                      </p>
-                      <Input
-                        id={`certFile${cert}`}
-                        type="file"
-                        accept=".pdf,.jpg,.png"
-                        className="max-w-xs mx-auto"
-                      />
-                    </div>
+                    <Label htmlFor={`certFile${cert}`}>
+                      Upload Certificate (PDF/Image)
+                    </Label>
+                    <Input
+                      id={`certFile${cert}`}
+                      type="file"
+                      accept=".pdf,.jpg,.png"
+                    />
                   </div>
                 </div>
               </div>
             ))}
 
-            <div className="pt-6 border-t">
-              <Button type="button" variant="outline" onClick={addCertification}>
-                + Add Another Certification
-              </Button>
-            </div>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={addCertification}
+              className="w-full"
+            >
+              + Add Another Certification
+            </Button>
 
-            <div className="flex items-center justify-end gap-4 pt-6">
-              <Button type="button" variant="outline" size="lg" onClick={handleBack}>
+            <div className="flex justify-between gap-4 pt-6 border-t">
+              <Button type="button" variant="outline" onClick={handleBack}>
                 Back
               </Button>
-              <Button type="submit" size="lg">Save & Continue</Button>
+              <Button type="submit">
+                Save & Continue
+              </Button>
             </div>
           </form>
         </Card>

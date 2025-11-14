@@ -5,7 +5,6 @@ import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Upload } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
@@ -43,7 +42,7 @@ const Experience = () => {
               <Checkbox
                 id="noExperience"
                 checked={hasNoExperience}
-                onCheckedChange={(checked) => setHasNoExperience(checked as boolean)}
+                onCheckedChange={(checked) => setHasNoExperience(checked)}
               />
               <label
                 htmlFor="noExperience"
@@ -98,86 +97,59 @@ const Experience = () => {
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor={`responsibilities${exp}`}>Responsibilities</Label>
+                        <Label htmlFor={`responsibilities${exp}`}>
+                          Key Responsibilities & Achievements
+                        </Label>
                         <Textarea
                           id={`responsibilities${exp}`}
-                          placeholder="Describe your key responsibilities and achievements..."
+                          placeholder="Describe your main duties and accomplishments in this role"
                           rows={4}
                           defaultValue={
                             index === 0
-                              ? "- Developed scalable and responsive applications using React and TypeScript.\n- Collaborated with UI/UX designers to translate wireframes into pixel-perfect user interfaces.\n- Optimized application performance and improved loading times by 20%."
+                              ? "• Led a team of 5 developers in building scalable web applications\n• Improved application performance by 40%\n• Implemented modern React architecture and best practices"
                               : ""
                           }
                         />
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor={`skills${exp}`}>Skills</Label>
-                        <Input
-                          id={`skills${exp}`}
-                          placeholder="e.g., React, TypeScript, JavaScript"
-                          defaultValue={index === 0 ? "React, TypeScript, JavaScript" : ""}
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor={`expDocs${exp}`}>Supporting Documents</Label>
-                        <div className="border-2 border-dashed rounded-lg p-6 text-center bg-muted/30">
-                          <Upload className="w-8 h-8 mx-auto mb-2 text-muted-foreground" />
-                          <p className="text-sm text-muted-foreground mb-3">
-                            Drag & drop files here, or click to upload
-                          </p>
-                          <Button type="button" variant="outline" size="sm">
-                            <Upload className="w-4 h-4 mr-2" />
-                            Browse Files
-                          </Button>
-                        </div>
                       </div>
                     </div>
                   </div>
                 ))}
 
-                <div className="pt-6 border-t">
-                  <Button type="button" variant="outline" onClick={addExperience}>
-                    + Add Another Experience
-                  </Button>
-                </div>
-
-                <div className="pt-6 border-t">
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <Label>Total Experience</Label>
-                      <Input
-                        placeholder="e.g., 5 years, 4 months"
-                        defaultValue="5 years, 4 months"
-                        readOnly
-                        className="max-w-xs"
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="resume">Upload your CV/Resume</Label>
-                      <div className="border-2 border-dashed rounded-lg p-6 text-center bg-muted/30 max-w-md">
-                        <div className="text-sm text-muted-foreground mb-3">
-                          Resume Preview
-                        </div>
-                        <Input
-                          id="resume"
-                          type="file"
-                          accept=".pdf,.doc,.docx"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={addExperience}
+                  className="w-full"
+                >
+                  + Add Another Experience
+                </Button>
               </>
             )}
 
-            <div className="flex items-center justify-end gap-4 pt-6">
-              <Button type="button" variant="outline" size="lg" onClick={handleBack}>
+            <div className="pt-6 border-t">
+              <h3 className="text-lg font-semibold mb-4">
+                Upload CV/Resume
+              </h3>
+              <div className="space-y-2">
+                <Label htmlFor="cvUpload">Upload your latest CV/Resume (PDF)</Label>
+                <Input
+                  id="cvUpload"
+                  type="file"
+                  accept=".pdf"
+                />
+                <p className="text-xs text-muted-foreground">
+                  Please upload your most recent CV in PDF format (max 5MB)
+                </p>
+              </div>
+            </div>
+
+            <div className="flex justify-between gap-4 pt-6 border-t">
+              <Button type="button" variant="outline" onClick={handleBack}>
                 Back
               </Button>
-              <Button type="submit" size="lg">Save & Continue</Button>
+              <Button type="submit">
+                Save & Continue
+              </Button>
             </div>
           </form>
         </Card>

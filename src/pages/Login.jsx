@@ -12,7 +12,7 @@ const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = (e) => {
     e.preventDefault();
     navigate("/dashboard");
   };
@@ -109,7 +109,17 @@ const Login = () => {
                   <Input
                     id="signup-password"
                     type="password"
-                    placeholder="Enter your password"
+                    placeholder="Create a strong password"
+                    required
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="confirm-password">Confirm Password</Label>
+                  <Input
+                    id="confirm-password"
+                    type="password"
+                    placeholder="Re-enter your password"
                     required
                   />
                 </div>
@@ -120,21 +130,17 @@ const Login = () => {
                     htmlFor="terms"
                     className="text-sm text-muted-foreground cursor-pointer"
                   >
-                    I agree to the terms and conditions
+                    I agree to the Terms & Conditions
                   </label>
                 </div>
 
                 <Button type="submit" className="w-full" size="lg">
-                  Signup
+                  Create Account
                 </Button>
               </form>
             </TabsContent>
           </Tabs>
         </div>
-
-        <footer className="text-center mt-6 text-white text-xs drop-shadow-lg">
-          © 2025 Online form Submission Guide| Sukkur IBA University
-        </footer>
       </div>
     </div>
   );
