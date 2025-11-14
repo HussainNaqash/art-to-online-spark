@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
-import { Upload } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const Education = () => {
@@ -108,7 +107,7 @@ const Education = () => {
                     <Label htmlFor="interInstitution">Institution Name</Label>
                     <Input
                       id="interInstitution"
-                      placeholder="e.g., Punjab College"
+                      placeholder="e.g., Govt. College"
                     />
                   </div>
                 </div>
@@ -136,7 +135,7 @@ const Education = () => {
                     <Label htmlFor="interMarks">Marks/CGPA</Label>
                     <Input
                       id="interMarks"
-                      placeholder="e.g., 80% or 3.2/4.0"
+                      placeholder="e.g., 80% or 3.8/4.0"
                     />
                   </div>
                   <div className="space-y-2">
@@ -145,6 +144,7 @@ const Education = () => {
                       id="interFile"
                       type="file"
                       accept=".pdf,.jpg,.png"
+                      className="flex-1"
                     />
                   </div>
                 </div>
@@ -159,25 +159,24 @@ const Education = () => {
                     <Label htmlFor="bachelorDegree">Degree/Level</Label>
                     <Input
                       id="bachelorDegree"
-                      placeholder="Bachelor"
-                      defaultValue="Bachelor"
+                      placeholder="e.g., Bachelor of Science (BS)"
                     />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="bachelorInstitution">Institution Name</Label>
                     <Input
                       id="bachelorInstitution"
-                      placeholder="e.g., University of Engineering & Technology"
+                      placeholder="e.g., Punjab University"
                     />
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="bachelorUniversity">Board/University</Label>
+                    <Label htmlFor="bachelorField">Field of Study</Label>
                     <Input
-                      id="bachelorUniversity"
-                      placeholder="e.g., UET Lahore"
+                      id="bachelorField"
+                      placeholder="e.g., Computer Science"
                     />
                   </div>
                   <div className="space-y-2">
@@ -192,10 +191,10 @@ const Education = () => {
 
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="bachelorMarks">Marks/CGPA</Label>
+                    <Label htmlFor="bachelorCGPA">CGPA/Percentage</Label>
                     <Input
-                      id="bachelorMarks"
-                      placeholder="e.g., 3.8/4.0"
+                      id="bachelorCGPA"
+                      placeholder="e.g., 3.7/4.0"
                     />
                   </div>
                   <div className="space-y-2">
@@ -204,23 +203,20 @@ const Education = () => {
                       id="bachelorFile"
                       type="file"
                       accept=".pdf,.jpg,.png"
+                      className="flex-1"
                     />
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="pt-6 border-t">
-              <Button type="button" variant="outline">
-                + Add Another Qualification
-              </Button>
-            </div>
-
-            <div className="flex items-center justify-end gap-4 pt-6">
-              <Button type="button" variant="outline" size="lg" onClick={handleBack}>
+            <div className="flex justify-between gap-4 pt-6 border-t">
+              <Button type="button" variant="outline" onClick={handleBack}>
                 Back
               </Button>
-              <Button type="submit" size="lg">Save & Continue</Button>
+              <Button type="submit">
+                Save & Continue
+              </Button>
             </div>
           </form>
         </Card>

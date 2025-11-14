@@ -29,7 +29,7 @@ const applications = [
 ];
 
 const Applications = () => {
-  const getStatusColor = (status: string) => {
+  const getStatusColor = (status) => {
     switch (status) {
       case "Under Review":
         return "bg-warning/10 text-warning border-warning/20";

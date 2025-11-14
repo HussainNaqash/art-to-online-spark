@@ -107,15 +107,16 @@ const Dashboard = () => {
         <Card className="p-6 bg-primary/5 border-primary/20">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-bold mb-2">Next Steps</h2>
+              <h3 className="text-xl font-semibold mb-2">
+                Continue Profile Setup
+              </h3>
               <p className="text-sm text-muted-foreground">
-                Complete your 'Professional Information' and 'Documents Upload' to
-                activate your job applications.
+                Finish setting up your profile to start applying
               </p>
             </div>
-            <Button size="lg" className="flex-shrink-0" onClick={() => navigate("/profile/personal")}>
-              Continue Profile Setup
-              <ArrowRight className="w-4 h-4 ml-2" />
+            <Button onClick={() => navigate("/profile/personal")}>
+              Continue
+              <ArrowRight className="ml-2 w-4 h-4" />
             </Button>
           </div>
         </Card>

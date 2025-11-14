@@ -90,7 +90,7 @@ const Address = () => {
                 <Checkbox
                   id="sameAddress"
                   checked={sameAsPermanent}
-                  onCheckedChange={(checked) => setSameAsPermanent(checked as boolean)}
+                  onCheckedChange={(checked) => setSameAsPermanent(checked)}
                 />
                 <label
                   htmlFor="sameAddress"
@@ -106,7 +106,7 @@ const Address = () => {
                     <Label htmlFor="currentAddress">Address</Label>
                     <Input
                       id="currentAddress"
-                      placeholder="Enter current address"
+                      placeholder="456 Market Street"
                     />
                   </div>
 
@@ -115,14 +115,14 @@ const Address = () => {
                       <Label htmlFor="currentProvince">Province</Label>
                       <Input
                         id="currentProvince"
-                        placeholder="Enter province"
+                        placeholder="e.g., Sindh"
                       />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="currentDistrict">District</Label>
                       <Input
                         id="currentDistrict"
-                        placeholder="Enter district"
+                        placeholder="e.g., Karachi"
                       />
                     </div>
                   </div>
@@ -132,14 +132,14 @@ const Address = () => {
                       <Label htmlFor="currentCity">City/Town</Label>
                       <Input
                         id="currentCity"
-                        placeholder="Enter city"
+                        placeholder="e.g., Karachi"
                       />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="currentPostalCode">Postal Code</Label>
                       <Input
                         id="currentPostalCode"
-                        placeholder="Enter postal code"
+                        placeholder="e.g., 75500"
                       />
                     </div>
                   </div>
@@ -147,22 +147,13 @@ const Address = () => {
               )}
             </div>
 
-            <div className="pt-6 border-t">
-              <div className="space-y-2">
-                <Label htmlFor="alternateContact">Alternate Contact Number (Optional)</Label>
-                <Input
-                  id="alternateContact"
-                  placeholder="e.g., +923XX-XXXXXXX"
-                  className="max-w-md"
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center justify-end gap-4 pt-6">
-              <Button type="button" variant="outline" size="lg" onClick={handleBack}>
+            <div className="flex justify-between gap-4 pt-6 border-t">
+              <Button type="button" variant="outline" onClick={handleBack}>
                 Back
               </Button>
-              <Button type="submit" size="lg">Save & Continue</Button>
+              <Button type="submit">
+                Save & Continue
+              </Button>
             </div>
           </form>
         </Card>
