@@ -3,6 +3,7 @@ import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Bell, FileCheck, Upload, ArrowRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const notifications = [
   {
@@ -24,6 +25,8 @@ const notifications = [
 ];
 
 const Dashboard = () => {
+  const navigate = useNavigate();
+
   return (
     <DashboardLayout>
       <div className="max-w-6xl">
@@ -110,7 +113,7 @@ const Dashboard = () => {
                 activate your job applications.
               </p>
             </div>
-            <Button size="lg" className="flex-shrink-0">
+            <Button size="lg" className="flex-shrink-0" onClick={() => navigate("/profile/personal")}>
               Continue Profile Setup
               <ArrowRight className="w-4 h-4 ml-2" />
             </Button>

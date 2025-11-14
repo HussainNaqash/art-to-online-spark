@@ -10,6 +10,7 @@ const PersonalInfo = () => {
     <DashboardLayout>
       <div className="max-w-5xl">
         <div className="mb-6">
+          <div className="text-sm text-muted-foreground mb-2">Step 1 of 6</div>
           <h1 className="text-3xl font-bold mb-2">Personal Information</h1>
           <p className="text-muted-foreground">
             Enter your personal details as per CNIC.
@@ -114,10 +115,21 @@ const PersonalInfo = () => {
             </div>
 
             <div className="flex items-center justify-end gap-4 pt-6">
-              <Button variant="outline" size="lg">
+              <Button 
+                type="button" 
+                variant="outline" 
+                size="lg"
+                onClick={() => window.location.href = '/dashboard'}
+              >
                 Cancel
               </Button>
-              <Button size="lg">Save & Continue</Button>
+              <Button 
+                type="submit" 
+                size="lg"
+                onClick={() => window.location.href = '/profile/address'}
+              >
+                Save & Continue
+              </Button>
             </div>
           </form>
         </Card>
